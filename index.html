@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chill Coffee, das Café zum Sitzenbleiben</title>
+  <meta name="description" content="Chill Coffee ist ein gemütliches Café mit sorgfältig gebrühtem Kaffee, hausgemachtem Kuchen und Platz zum Bleiben. Referenzseite von SamTech.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <!-- Kopfbereich mit Navigation -->
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top">Chill Coffee</a>
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav">
+          <li><a class="nav__link" href="#karte">Karte</a></li>
+          <li><a class="nav__link" href="#laden">Der Laden</a></li>
+          <li><a class="nav__link" href="#besuch">Besuch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt" tabindex="-1">
+
+    <!-- Startbereich -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <h1 class="hero__title" id="hero-title">
+          <span>Chill</span>
+          <span class="hero__title-second">Coffee</span>
+        </h1>
+        <p class="hero__lead">Ein Platz am Fenster, ein Kaffee, der nicht hetzt, und Kuchen, der noch nach Ofen riecht.</p>
+        <p class="hero__status" id="open-status" aria-live="polite">Öffnungszeiten findest du weiter unten.</p>
+        <div class="hero__actions">
+          <a class="button" href="#karte">Karte ansehen</a>
+          <a class="button button--quiet" href="#besuch">So findest du uns</a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <svg class="cup" viewBox="0 0 320 300" role="img" aria-label="Eine dampfende Tasse Kaffee auf einer Untertasse">
+          <!-- Dampf -->
+          <path class="cup__steam" d="M124 96 C110 76 138 64 124 42 C116 28 128 18 126 8"/>
+          <path class="cup__steam cup__steam--b" d="M160 90 C146 70 174 58 160 36 C152 22 164 12 162 2"/>
+          <path class="cup__steam cup__steam--c" d="M196 96 C182 76 210 64 196 42 C188 28 200 18 198 8"/>
+          <!-- Untertasse -->
+          <ellipse class="cup__saucer" cx="160" cy="262" rx="132" ry="22"/>
+          <ellipse class="cup__saucer-inner" cx="160" cy="256" rx="94" ry="12"/>
+          <!-- Henkel -->
+          <path class="cup__handle" d="M254 144 H268 C294 144 304 160 304 174 C304 192 292 206 266 206 H244"/>
+          <!-- Tasse -->
+          <path class="cup__body" d="M64 120 H256 V150 C256 206 216 250 160 250 C104 250 64 206 64 150 Z"/>
+          <ellipse class="cup__rim" cx="160" cy="120" rx="96" ry="15"/>
+          <ellipse class="cup__coffee" cx="160" cy="121" rx="84" ry="10"/>
+          <ellipse class="cup__crema" cx="160" cy="121" rx="60" ry="6"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Karte -->
+    <section class="section section--menu" id="karte" aria-labelledby="karte-title">
+      <div class="wrap">
+        <h2 class="section__title" id="karte-title">Karte</h2>
+        <p class="section__intro">Alles wird frisch zubereitet. Hafer-, Soja- und Mandelmilch gibt es ohne Aufpreis.</p>
+
+        <div class="filter" role="group" aria-label="Karte filtern">
+          <button type="button" class="filter__btn" data-filter="alle" aria-pressed="true">Alles</button>
+          <button type="button" class="filter__btn" data-filter="kaffee" aria-pressed="false">Kaffee</button>
+          <button type="button" class="filter__btn" data-filter="kalt" aria-pressed="false">Kalt</button>
+          <button type="button" class="filter__btn" data-filter="kuchen" aria-pressed="false">Kuchen</button>
+        </div>
+
+        <ul class="menu" id="menu-list">
+          <li class="menu__item" data-cat="kaffee">
+            <div class="menu__row"><span class="menu__name">Espresso</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">2,50 €</span></div>
+            <p class="menu__desc">Kräftig, mit dichter Crema.</p>
+          </li>
+          <li class="menu__item" data-cat="kaffee">
+            <div class="menu__row"><span class="menu__name">Flat White</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">3,90 €</span></div>
+            <p class="menu__desc">Doppelter Espresso mit fein aufgeschäumter Milch.</p>
+          </li>
+          <li class="menu__item" data-cat="kaffee">
+            <div class="menu__row"><span class="menu__name">Cappuccino</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">3,60 €</span></div>
+            <p class="menu__desc">Mit viel Milchschaum, wie er sein soll.</p>
+          </li>
+          <li class="menu__item" data-cat="kaffee">
+            <div class="menu__row"><span class="menu__name">Filterkaffee</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">3,20 €</span></div>
+            <p class="menu__desc">Die zweite Tasse ist inklusive.</p>
+          </li>
+          <li class="menu__item" data-cat="kaffee">
+            <div class="menu__row"><span class="menu__name">Hafer Latte</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">4,20 €</span></div>
+            <p class="menu__desc">Mild und cremig, mit Zimt auf Wunsch.</p>
+          </li>
+          <li class="menu__item" data-cat="kalt">
+            <div class="menu__row"><span class="menu__name">Cold Brew</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">4,10 €</span></div>
+            <p class="menu__desc">Zwölf Stunden kalt gezogen, wenig Säure.</p>
+          </li>
+          <li class="menu__item" data-cat="kalt">
+            <div class="menu__row"><span class="menu__name">Eiskaffee</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">4,90 €</span></div>
+            <p class="menu__desc">Mit einer Kugel Vanilleeis und Sahne.</p>
+          </li>
+          <li class="menu__item" data-cat="kalt">
+            <div class="menu__row"><span class="menu__name">Cold Brew Tonic</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">4,50 €</span></div>
+            <p class="menu__desc">Cold Brew auf Tonic Water mit Orangenscheibe.</p>
+          </li>
+          <li class="menu__item" data-cat="kalt">
+            <div class="menu__row"><span class="menu__name">Zitronenlimonade</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">3,80 €</span></div>
+            <p class="menu__desc">Hausgemacht, mit Minze und Eiswürfeln.</p>
+          </li>
+          <li class="menu__item" data-cat="kuchen">
+            <div class="menu__row"><span class="menu__name">Zitronen-Mohn-Kuchen</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">3,90 €</span></div>
+            <p class="menu__desc">Saftig, mit dünnem Zuckerguss.</p>
+          </li>
+          <li class="menu__item" data-cat="kuchen">
+            <div class="menu__row"><span class="menu__name">Karottenkuchen</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">4,20 €</span></div>
+            <p class="menu__desc">Mit Walnüssen und Frischkäsecreme.</p>
+          </li>
+          <li class="menu__item" data-cat="kuchen">
+            <div class="menu__row"><span class="menu__name">Käsekuchen</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">4,60 €</span></div>
+            <p class="menu__desc">Mit Beerenkompott, auf Mürbeteig gebacken.</p>
+          </li>
+          <li class="menu__item" data-cat="kuchen">
+            <div class="menu__row"><span class="menu__name">Brownie, vegan</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">3,80 €</span></div>
+            <p class="menu__desc">Dunkle Schokolade, innen noch weich.</p>
+          </li>
+        </ul>
+
+        <p class="menu__note">Alle Preise sind Beispielwerte in Euro.</p>
+      </div>
+    </section>
+
+    <!-- Der Laden -->
+    <section class="section" id="laden" aria-labelledby="laden-title">
+      <div class="wrap story">
+        <div class="story__text">
+          <h2 class="section__title" id="laden-title">Der Laden</h2>
+          <p>Chill Coffee ist aus einem Wohnzimmer-Gefühl entstanden: ein altes Sofa, ein Bücherregal, das jeder plündern darf, und eine Theke, hinter der noch selbst gebacken wird.</p>
+          <p>Bei uns gibt es keinen Mindestverzehr und keinen Blick auf die Uhr. Du kannst mit dem Laptop kommen, mit einem Buch oder einfach, um nichts zu tun.</p>
+        </div>
+
+        <div class="story__facts">
+          <h3 class="facts__title">Gut zu wissen</h3>
+          <ul class="facts">
+            <li class="facts__item">28 Sitzplätze, sechs davon am Fenster</li>
+            <li class="facts__item">Kostenloses WLAN und Steckdosen an den Wandplätzen</li>
+            <li class="facts__item">Hunde sind willkommen</li>
+            <li class="facts__item">Ebenerdiger Zugang ohne Stufen</li>
+            <li class="facts__item">Zahlung bar oder mit Karte</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Besuch -->
+    <section class="section section--visit" id="besuch" aria-labelledby="besuch-title">
+      <div class="wrap visit">
+        <div class="visit__info">
+          <h2 class="section__title" id="besuch-title">Besuch uns</h2>
+          <address class="visit__address">
+            Chill Coffee<br>
+            Beispielstraße 12<br>
+            12345 Musterstadt
+          </address>
+          <p class="visit__contact">
+            Telefon <a class="link" href="tel:+491234567890">01234 567890</a><br>
+            E-Mail <a class="link" href="mailto:hallo@chill-coffee.example">hallo@chill-coffee.example</a>
+          </p>
+          <a class="button button--light" href="mailto:hallo@chill-coffee.example?subject=Tischanfrage">Tisch anfragen</a>
+        </div>
+
+        <div class="visit__hours">
+          <h3 class="facts__title">Öffnungszeiten</h3>
+          <table class="hours">
+            <caption class="sr-only">Öffnungszeiten von Chill Coffee</caption>
+            <tbody>
+              <tr class="hours__row" data-day="1"><th scope="row">Montag</th><td>8 bis 18 Uhr</td></tr>
+              <tr class="hours__row" data-day="2"><th scope="row">Dienstag</th><td>8 bis 18 Uhr</td></tr>
+              <tr class="hours__row" data-day="3"><th scope="row">Mittwoch</th><td>8 bis 18 Uhr</td></tr>
+              <tr class="hours__row" data-day="4"><th scope="row">Donnerstag</th><td>8 bis 18 Uhr</td></tr>
+              <tr class="hours__row" data-day="5"><th scope="row">Freitag</th><td>8 bis 18 Uhr</td></tr>
+              <tr class="hours__row" data-day="6"><th scope="row">Samstag</th><td>9 bis 18 Uhr</td></tr>
+              <tr class="hours__row" data-day="0"><th scope="row">Sonntag</th><td>10 bis 17 Uhr</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fußbereich -->
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__note">
+        Dies ist eine Referenzseite, erstellt von
+        <a class="link" href="https://sam-tech.tech" target="_blank" rel="noopener">SamTech</a>.
+        Chill Coffee ist ein fiktives Café, alle Inhalte und Angaben sind Beispiele.
+      </p>
+      <p class="site-footer__copy">&copy; <span id="year">2026</span> SamTech. Alle Rechte vorbehalten.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,561 @@
+/* ==========================================================
+   Chill Coffee, Referenzseite von SamTech
+   Aufbau: Variablen, Grundlagen, Kopf, Start, Karte, Laden,
+   Besuch, Fuß, Anpassungen für kleine Bildschirme
+   ========================================================== */
+
+/* ---------- Variablen ---------- */
+:root {
+  --sage: #d9e3cf;
+  --moss: #3f5a45;
+  --moss-dark: #2c4032;
+  --espresso: #2a1b15;
+  --butter: #f1cf72;
+  --milk: #faf8f1;
+  --closed: #a8442f;
+
+  /* Systemschriften: keine Verbindung zu Google Fonts nötig */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --wrap-width: 72rem;
+}
+
+/* ---------- Grundlagen ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--sage);
+  color: var(--espresso);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--espresso);
+  outline-offset: 3px;
+}
+
+.section--visit :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--butter);
+}
+
+.wrap {
+  width: min(100% - 2.5rem, var(--wrap-width));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: .6rem 1rem;
+  background: var(--espresso);
+  color: var(--milk);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.link {
+  color: inherit;
+  text-underline-offset: .2em;
+}
+
+/* ---------- Kopf ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--sage);
+  border-bottom: 1px solid rgba(42, 27, 21, .2);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: .9rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--espresso);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  color: var(--espresso);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: .15rem;
+}
+
+.nav__link:hover {
+  border-bottom-color: var(--espresso);
+}
+
+/* ---------- Start ---------- */
+.hero {
+  width: min(100% - 2.5rem, var(--wrap-width));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: 3rem;
+  padding-block: clamp(2.5rem, 7vw, 5.5rem);
+}
+
+.hero__title {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 10vw, 7.5rem);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -.02em;
+}
+
+.hero__title span {
+  display: block;
+}
+
+.hero__title-second {
+  padding-left: .55em;
+}
+
+.hero__lead {
+  max-width: 34rem;
+  margin: 0 0 1.5rem;
+  font-size: 1.25rem;
+}
+
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 0 2rem;
+  padding: .45rem 1rem;
+  background: var(--milk);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.hero__status::before {
+  content: "";
+  flex: none;
+  width: .65rem;
+  height: .65rem;
+  border-radius: 50%;
+  background: var(--moss);
+}
+
+.hero__status[data-state="closed"]::before {
+  background: var(--closed);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.button {
+  display: inline-block;
+  padding: .85rem 1.6rem;
+  border: 2px solid var(--espresso);
+  border-radius: 999px;
+  background: var(--espresso);
+  color: var(--milk);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+
+.button:hover {
+  background: var(--moss-dark);
+  border-color: var(--moss-dark);
+}
+
+.button--quiet {
+  background: transparent;
+  color: var(--espresso);
+}
+
+.button--quiet:hover {
+  background: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--milk);
+}
+
+.button--light {
+  background: var(--butter);
+  border-color: var(--butter);
+  color: var(--espresso);
+}
+
+.button--light:hover {
+  background: var(--milk);
+  border-color: var(--milk);
+}
+
+/* Tasse mit Dampf: das eine Bewegungselement der Seite */
+.hero__visual {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: min(100%, 32rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--butter);
+}
+
+.cup {
+  width: 78%;
+  height: auto;
+  overflow: visible;
+}
+
+.cup__saucer {
+  fill: var(--milk);
+  stroke: var(--espresso);
+  stroke-width: 4;
+}
+
+.cup__saucer-inner {
+  fill: none;
+  stroke: var(--espresso);
+  stroke-width: 2;
+  opacity: .35;
+}
+
+.cup__body {
+  fill: var(--moss);
+}
+
+.cup__handle {
+  fill: none;
+  stroke: var(--moss);
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.cup__rim {
+  fill: var(--moss-dark);
+}
+
+.cup__coffee {
+  fill: #4a2f22;
+}
+
+.cup__crema {
+  fill: none;
+  stroke: #c98f5a;
+  stroke-width: 3;
+  opacity: .8;
+}
+
+.cup__steam {
+  fill: none;
+  stroke: var(--moss);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-box: fill-box;
+  animation: steam 4.5s ease-in-out infinite;
+}
+
+.cup__steam--b {
+  animation-delay: 1.4s;
+}
+
+.cup__steam--c {
+  animation-delay: 2.8s;
+}
+
+@keyframes steam {
+  0%   { opacity: 0;  transform: translateY(16px); }
+  25%  { opacity: .7; }
+  70%  { opacity: .4; }
+  100% { opacity: 0;  transform: translateY(-18px); }
+}
+
+/* ---------- Abschnitte allgemein ---------- */
+.section {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.section--menu {
+  background: var(--milk);
+}
+
+.section--visit {
+  background: var(--moss);
+  color: var(--milk);
+}
+
+.section__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+
+.section__intro {
+  max-width: 36rem;
+  margin: 0 0 2rem;
+}
+
+/* ---------- Karte ---------- */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 2.25rem;
+}
+
+.filter__btn {
+  padding: .5rem 1.1rem;
+  border: 2px solid var(--espresso);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--espresso);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter__btn:hover {
+  background: var(--sage);
+}
+
+.filter__btn[aria-pressed="true"] {
+  background: var(--butter);
+}
+
+.menu {
+  columns: 2 22rem;
+  column-gap: 3.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu__item {
+  break-inside: avoid;
+  padding-bottom: 1.5rem;
+}
+
+.menu__item[hidden] {
+  display: none;
+}
+
+.menu__row {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+}
+
+.menu__name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.menu__dots {
+  flex: 1;
+  border-bottom: 2px dotted rgba(42, 27, 21, .35);
+  transform: translateY(-.25em);
+}
+
+.menu__price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu__desc {
+  max-width: 26rem;
+  margin: .15rem 0 0;
+  font-size: .98rem;
+  color: #54413a;
+}
+
+.menu__note {
+  margin: .5rem 0 0;
+  font-size: .95rem;
+  color: #54413a;
+}
+
+/* ---------- Der Laden ---------- */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: start;
+  gap: 3rem;
+}
+
+.story__text p {
+  max-width: 34rem;
+  margin: 0 0 1rem;
+}
+
+.facts__title {
+  margin: 0 0 .75rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--espresso);
+}
+
+.facts__item {
+  padding: .85rem 0;
+  border-bottom: 1px solid rgba(42, 27, 21, .25);
+}
+
+/* ---------- Besuch ---------- */
+.visit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+}
+
+.visit__address {
+  margin: 0 0 1rem;
+  font-style: normal;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.visit__contact {
+  margin: 0 0 1.75rem;
+}
+
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hours th,
+.hours td {
+  padding: .55rem 0;
+  border-bottom: 1px solid rgba(250, 248, 241, .3);
+  font-weight: 400;
+  text-align: left;
+}
+
+.hours td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours__row--today th,
+.hours__row--today td {
+  color: var(--butter);
+  font-weight: 700;
+}
+
+/* ---------- Fuß ---------- */
+.site-footer {
+  padding-block: 2rem;
+  background: var(--espresso);
+  color: var(--milk);
+  font-size: .95rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem 2rem;
+}
+
+.site-footer__note,
+.site-footer__copy {
+  margin: 0;
+}
+
+.site-footer__note {
+  max-width: 42rem;
+}
+
+.site-footer .link {
+  color: var(--butter);
+}
+
+/* ---------- Kleine Bildschirme ---------- */
+@media (max-width: 52rem) {
+  .hero,
+  .story,
+  .visit {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    gap: 2rem;
+  }
+
+  .hero__visual {
+    width: min(100%, 24rem);
+  }
+
+  .nav {
+    gap: 1.1rem;
+  }
+}
+
+/* ---------- Weniger Bewegung ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cup__steam {
+    animation: none;
+    opacity: .5;
+  }
+
+  .button {
+    transition: none;
+  }
+}
